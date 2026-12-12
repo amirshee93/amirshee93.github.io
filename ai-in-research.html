@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Standard for Using AI in Research and Writing | Dr. Amir Shee</title>
+  <meta name="description" content="Dr. Amir Shee's standard for using AI tools in theoretical and computational soft, active, and living matter physics: derivations, simulations, data analysis, writing, coauthorship, and peer review." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#f0f7ff',
+              100: '#e0effe',
+              200: '#bae0fd',
+              300: '#7cc7fb',
+              400: '#36aaf5',
+              500: '#0c8ee9',
+              600: '#0270c7',
+              700: '#0359a1',
+              800: '#074b85',
+              900: '#0c3f6e',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    .dark ::-webkit-scrollbar-thumb { background: #334155; }
+
+    /* Article typography */
+    .doc h2 {
+      font-size: 1.5rem; line-height: 1.3; font-weight: 700; letter-spacing: -0.01em;
+      color: #0f172a; margin: 3rem 0 1rem; scroll-margin-top: 6rem;
+    }
+    .doc h3 { font-size: 1.05rem; font-weight: 700; color: #0f172a; margin: 1.75rem 0 0.5rem; }
+    .doc p { margin: 0 0 1rem; line-height: 1.75; }
+    .doc ul { list-style: disc; padding-left: 1.25rem; margin: 0 0 1.25rem; }
+    .doc li { margin-bottom: 0.6rem; line-height: 1.7; }
+    .doc li::marker { color: #0270c7; }
+    .doc a { color: #0270c7; text-decoration: underline; text-underline-offset: 2px; }
+    .doc a:hover { color: #0359a1; }
+    .doc strong { color: #0f172a; font-weight: 600; }
+    .doc .prompt { font-style: italic; color: #334155; }
+    .dark .doc h2, .dark .doc h3, .dark .doc strong { color: #ffffff; }
+    .dark .doc a { color: #36aaf5; }
+    .dark .doc a:hover { color: #7cc7fb; }
+    .dark .doc li::marker { color: #36aaf5; }
+    .dark .doc .prompt { color: #cbd5e1; }
+
+    /* Workflow stage rows */
+    .doc .stage dt {
+      font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      color: #0270c7; margin-top: 0.75rem;
+    }
+    .doc .stage dd { margin: 0.15rem 0 0; line-height: 1.7; }
+    .dark .doc .stage dt { color: #36aaf5; }
+
+    @media print {
+      header, footer, aside { display: none !important; }
+      body { background: #ffffff !important; }
+    }
+  </style>
+</head>
+
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 antialiased font-sans">
+
+  <!-- ================= TOP NAVIGATION ================= -->
+  <header class="sticky top-0 z-50 backdrop-blur-md bg-white/85 dark:bg-slate-900/85 border-b border-slate-200/80 dark:border-slate-800 transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2 group">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-tr from-brand-600 to-sky-400 flex items-center justify-center text-white font-bold text-lg shadow-sm group-hover:scale-105 transition-transform">
+          AS
+        </div>
+        <div class="flex flex-col">
+          <span class="font-bold text-slate-900 dark:text-white tracking-tight leading-none group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">Amir Shee, Ph.D.</span>
+          <span class="text-xs text-slate-500 dark:text-slate-400 font-medium">Soft, Active &amp; Living Matter Physics</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="index.html#about" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">About</a>
+        <a href="index.html#research" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Research</a>
+        <a href="index.html#publications" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Publications</a>
+        <a href="index.html#presentations" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Talks</a>
+        <a href="index.html#education" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Education</a>
+        <a href="index.html#contact" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <button id="theme-toggle" aria-label="Toggle Theme" class="p-2 rounded-lg text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          <svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg id="theme-toggle-dark-icon" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+
+        <a href="index.html" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-brand-600 hover:bg-brand-700 text-white shadow-sm transition-all hover:shadow hover:-translate-y-0.5">
+          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+          </svg>
+          <span>Home</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+
+    <!-- ================= TITLE BLOCK ================= -->
+    <div class="max-w-4xl space-y-5">
+      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-brand-50 text-brand-700 dark:bg-brand-950/70 dark:text-brand-300 border border-brand-200 dark:border-brand-800">
+        Research Practice
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-tight">
+        My Standard for Using AI in Research and Writing
+      </h1>
+      <p class="text-sm text-slate-600 dark:text-slate-400">
+        <strong class="text-slate-900 dark:text-slate-200">Amir Shee</strong> ·
+        Department of Physics, University of Vermont ·
+        <a href="mailto:amir.shee@uvm.edu" class="text-brand-600 dark:text-brand-400 hover:underline">amir.shee@uvm.edu</a> ·
+        December 12, 2026
+      </p>
+      <p class="text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+        I work on the theory and simulation of soft, active, and living matter: exact calculations for stochastic models of self-propelled particles, particle-based simulations of dense active systems on a computing cluster, and models of intracellular transport built alongside experimental data. This page is the standard I hold that work to whenever AI tools are part of it. The rules are written as instructions because that is how I use them: addressed first to myself, and then to anyone who works with me.
+      </p>
+
+      <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-slate-100 to-sky-50 dark:from-slate-900 dark:to-slate-900/80 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
+        <p class="font-semibold text-slate-900 dark:text-white mb-1.5">In short:</p>
+        <p>
+          I treat AI as a well-read colleague who reads, questions, and checks, and as a fast pair of hands for mechanical work. I never keep a result I cannot verify on my own. For the parts that carry the physics (the model, the derivation, the simulation protocol, the choices made in the analysis), verifying is not enough: I have to understand them, because they are the work. AI takes no share of the responsibility. If it is in my paper, it is mine.
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-10 lg:grid lg:grid-cols-12 lg:gap-12">
+
+      <!-- ================= TABLE OF CONTENTS ================= -->
+      <aside class="lg:col-span-3 mb-8 lg:mb-0">
+        <nav class="lg:sticky lg:top-24 p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400 mb-3">On this page</div>
+          <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300">
+            <li><a href="#why" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Why it matters</a></li>
+            <li><a href="#good-uses" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Good uses</a></li>
+            <li><a href="#bad-uses" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Bad uses</a></li>
+            <li><a href="#verify" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Derivations, code, and data</a></li>
+            <li><a href="#agents" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Coding agents and the cluster</a></li>
+            <li><a href="#writing" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Writing</a></li>
+            <li><a href="#disclosure" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Disclosure and coauthors</a></li>
+            <li><a href="#confidential" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Peer review and confidentiality</a></li>
+            <li><a href="#workflow" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">A workflow, start to finish</a></li>
+            <li><a href="#checklist" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Checklist</a></li>
+            <li><a href="#about-this-page" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">How this page was written</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <!-- ================= ARTICLE ================= -->
+      <article class="doc lg:col-span-9 max-w-3xl text-[15px] sm:text-base text-slate-700 dark:text-slate-300">
+
+        <h2 id="why" style="margin-top: 0;">Why it matters in theory and simulation</h2>
+        <p>
+          With prose, you can read what an AI tool wrote and see where it departs from what you meant. A derivation or a simulation gives no such warning. A formula with a missing factor of the dimension still plots as a smooth curve. A Langevin integrator with the noise amplitude off by a factor of √2 still produces trajectories that look like active particles. A mean-squared displacement computed from wrapped coordinates still saturates, and in a dense system the plateau can pass for caging. Errors of this kind are visible only to someone who already knows what the answer should look like, and people often turn to AI exactly when they do not.
+        </p>
+        <p>
+          The same holds for work I share with coauthors and students. A rough page of algebra with a gap in it is useful, because the gap shows where the thinking is unfinished. A page that AI has smoothed over hides the gap until a referee finds it. I would rather show, and be shown, the rough version.
+        </p>
+
+        <h2 id="good-uses">Good uses: a well-read colleague</h2>
+        <p>
+          The right picture is a colleague who has read widely, is always available, and never tires of reading drafts. Do the work first, then ask it to read. Its advice will sometimes be wrong or beside the point, so weigh it as you would a colleague's. Uses that work well:
+        </p>
+        <ul>
+          <li><strong>Finding what will confuse a reader.</strong> Give it a section you wrote and ask where a reader gets lost, which symbols are undefined, and what is assumed without being said.</li>
+          <li><strong>Stress-testing a claim.</strong> Ask for the strongest objection, for the known limit the result seems to violate, or for what a referee would attack first. Then decide for yourself which objections are real.</li>
+          <li><strong>Talking through an idea</strong> before committing weeks of algebra or cluster time to it.</li>
+          <li><strong>Learning a technique.</strong> Use it as a tutor for a method you need: Laplace-transform solutions for moments of a Fokker–Planck equation, renewal equations for resetting, normal-mode analysis of an elastic network, Lees–Edwards boundary conditions. Ask it to explain, to work a simpler example, and to quiz you. The goal is that afterward you can do it yourself.</li>
+          <li><strong>Finding related work in other fields.</strong> Active matter borrows from statistical mechanics, polymer physics, glass rheology, cell biology, and applied mathematics, and the same problem often appears under different names. AI is good at pointing across those borders. Treat what it gives you as leads: it misdescribes results and invents references, so read every paper before you cite or rely on it.</li>
+          <li><strong>Phrasing.</strong> Ask for other ways to say a sentence you already wrote, then choose and adjust.</li>
+        </ul>
+        <p>
+          None of this replaces talking to people. A question at a seminar or a poster can expose a flaw that a chatbot rarely finds.
+        </p>
+
+        <h2 id="bad-uses">Bad uses: letting AI do the physics</h2>
+        <p>
+          The line is between using AI for feedback, checking, and mechanical work, and using it to do the physics. Choosing the question, deciding what the minimal model must contain, identifying which limits matter, and saying what a result means are the intellectual work. AI may suggest a mechanism or an approach you had not considered, as a colleague might. You can pursue it, but adopting a suggestion is not the same as understanding it.
+        </p>
+        <p>In practice, do not:</p>
+        <ul>
+          <li><strong>Ask for a model that produces a given behavior.</strong> AI will readily supply equations that yield whatever phase, transition, or scaling you request, usually through one term added by hand that buys the result. If you do not understand the model, you will not see which term that is. A referee will.</li>
+          <li><strong>Ask for a section from scratch and edit it into shape.</strong> You end up defending framing choices you never made.</li>
+          <li><strong>Accept rewrites wholesale.</strong> Every sentence should say exactly what you mean.</li>
+          <li><strong>Pass comments through AI and return what comes out.</strong> When a mentor or coauthor comments on your work, the reply should be yours.</li>
+          <li><strong>Write around a step you do not understand.</strong> If you cannot state it clearly yourself, the thinking is not finished. That is the moment to ask a person.</li>
+        </ul>
+        <p>
+          The test: could you explain this result at a whiteboard, without notes, to someone who asks why? If not, it is not yours yet.
+        </p>
+
+        <h2 id="verify">Derivations, models, code, and data: verify, understand, own</h2>
+
+        <h3>Verify what is mechanical</h3>
+        <p>
+          Some tasks are mechanical once you know what you want: the syntax of a plotting script, a file parser, a Slurm job script, a LaTeX table, reference formatting, language editing. AI can do these. The standard is not whether you could have written the output yourself, but whether you can tell when it is wrong.
+        </p>
+
+        <h3>Understand what carries the physics</h3>
+        <p>
+          A minimal model is an argument. The algebra guarantees that the conclusions follow from the premises, but it does not choose the premises. Active Brownian, run-and-tumble, or active Ornstein–Uhlenbeck propulsion; overdamped or inertial dynamics; self-alignment or mutual alignment; the interaction potential; how activity is distributed among the particles; the boundary conditions; what is held fixed when two cases are compared: these choices are the physics, and each one is yours to make and defend. If you cannot say in words, without equations, what mechanism produces the result, you have a calculation but not yet an explanation.
+        </p>
+
+        <h3>Analytic results</h3>
+        <ul>
+          <li><strong>Derive it yourself.</strong> Use AI or a computer algebra system to check a derivation, not to spare yourself the work. If you are stuck, AI can suggest a strategy, provided you then reconstruct the solution independently. For students still learning the methods, getting stuck and finding a way out is part of the training, and following a solution is far easier than finding one.</li>
+          <li><strong>Check every limit.</strong> Zero activity must return passive Brownian motion. Zero resetting rate must return the free process. Removing the trap, the torque, or the chirality must return the simpler known result. Short and long times must show the expected regimes, and two and three dimensions must agree with published expressions.</li>
+          <li><strong>Check dimensions and symmetries</strong> of every final expression.</li>
+          <li><strong>Compare with an independent simulation.</strong> Agreement between an exact expression and a direct numerical simulation is the standard in my work. The two must be independent: if AI produced both the formula and the code that confirms it, the agreement shows much less.</li>
+          <li><strong>Write the physical picture in plain prose</strong> as you derive each result. This is the test of understanding, and it should never be delegated.</li>
+        </ul>
+
+        <h3>Simulation code</h3>
+        <p>
+          Simulation code is not purely mechanical. Writing the integrator forces you to decide things, and code written by AI decides them for you, usually by default and without saying so: the integration scheme and time step; the noise amplitude, and the Itô or Stratonovich convention when the noise is multiplicative; periodic images, and the boundary conditions under shear; cutoffs and neighbor lists; units and non-dimensionalization; random seeds, and whether streams are independent across the jobs of an array; initial conditions and how much of the transient is discarded. Verifying code means knowing which choices it made, not only that it runs.
+        </p>
+        <ul>
+          <li><strong>Reproduce a case with a known answer</strong> before trusting a new one. Exact moments exist for free and trapped active Brownian particles, with and without torque, so an integrator can be tested against them.</li>
+          <li><strong>Test the passive limit.</strong> With activity switched off, the system must show equilibrium statistics.</li>
+          <li><strong>Vary the numerical parameters.</strong> Halve the time step, change the system size, change the seed. A physical result survives; an artifact moves.</li>
+          <li><strong>Compare with an independent implementation</strong> when the result matters, whether a second code of your own or an established package.</li>
+        </ul>
+
+        <h3>Analysis and figures</h3>
+        <ul>
+          <li><strong>Check what an observable computes, not what it is called.</strong> A function named for the mean-squared displacement may or may not unwrap coordinates and remove center-of-mass drift. A relaxation time depends on the wavevector and the threshold. A yield stress depends on the fitting form and the range of shear rates. An effective temperature has several inequivalent definitions. AI output is full of plausible labels.</li>
+          <li><strong>Treat averaging and fitting as claims.</strong> Know whether error bars come from independent runs or from correlated frames of one run, and fix the fitting window for an exponent before looking at the value it gives.</li>
+          <li><strong>Never let AI smooth, filter, or drop data silently.</strong> Any exclusion is a decision that you make, record, and report.</li>
+          <li><strong>Make every figure traceable.</strong> Each point should lead back to raw output, an analysis script, a parameter file, and a recorded version of the code. Image-generation tools are for schematics at most, never for anything presented as data.</li>
+        </ul>
+
+        <h3>Experimental data from collaborators</h3>
+        <p>
+          Data from a collaborating laboratory belong to that laboratory. Ask before putting any of it into an AI tool. If AI does part of the measurement (tracking, segmentation, reading kymographs), treat it as a method: validate it against manual annotation, report its error, and describe it in the Methods section as you would any other instrument.
+        </p>
+
+        <h3>Own all of it</h3>
+        <p>
+          When a paper relies on a coauthor's calculation, the coauthor shares the responsibility for it. AI shares none. If you do not understand what the AI did, nobody in the project does.
+        </p>
+
+        <h2 id="agents">Coding agents and the cluster</h2>
+        <p>
+          AI agents that edit code, submit jobs, and analyze output on their own are useful for the mechanical side of computational work. They also raise the stakes, because they act on a codebase and an allocation, not only on a page.
+        </p>
+        <ul>
+          <li><strong>An agent's report is a claim, not a result.</strong> "The job finished and the test passed" has to be confirmed in the diff, the job log, and the output files.</li>
+          <li><strong>You set the physics in writing before the run.</strong> Parameters, protocol, and the criterion for steady state are not the agent's to choose or to adjust when a run misbehaves.</li>
+          <li><strong>Keep everything under version control.</strong> Production data come from a committed version of the code, and the parameters, seeds, and job scripts are stored next to the output.</li>
+          <li><strong>Raw data are read-only.</strong> Analysis writes somewhere else. An agent never deletes or overwrites simulation output.</li>
+          <li><strong>Cluster time is shared and finite.</strong> Know what an agent will submit before it submits, and check the queue afterward.</li>
+          <li><strong>Keep credentials out of prompts:</strong> passwords, SSH keys, tokens.</li>
+          <li><strong>Keep a log</strong> of which tool did what. You will need it for the disclosure statement.</li>
+        </ul>
+
+        <h2 id="writing">Writing, and writing in a second language</h2>
+        <p>
+          Research is judged on its ideas and on how well it was done, but unidiomatic English can hide good physics, and readers do penalize that. Using AI to improve language is legitimate, in the same way that a copyeditor always has been. Many of us in physics write in a second language, and this is one of the places where the tools help most. Some cautions:
+        </p>
+        <ul>
+          <li><strong>Draft in your own words first.</strong> Then ask for grammar and idiom, not for a rewrite of the argument, and ask for a list of every change.</li>
+          <li><strong>Check each change against your meaning.</strong> Fluent text can turn "is consistent with" into "demonstrates", add a hedge you did not intend, or drop the condition under which a result holds.</li>
+          <li><strong>Keep notation and register consistent.</strong> A paper that is smooth in one section and rough in the next reads oddly.</li>
+          <li><strong>Proofread the abstract, the introduction, and the figure captions yourself.</strong> Many readers of a physics paper see only those.</li>
+        </ul>
+
+        <h2 id="disclosure">Disclosure and coauthorship</h2>
+        <p>
+          There is no good reason to hide AI use, and discovery after the fact costs more trust than the use itself would have. Journal rules also now require disclosure, and they change often, so read the current policy before every submission.
+        </p>
+        <ul>
+          <li><strong>APS journals</strong>, where much of my work appears, revised <a href="https://journals.aps.org/authors/appropriate-use-ai-tools" target="_blank" rel="noopener noreferrer">their policy</a> in June 2026. Substantive use of AI in preparing a manuscript is declared in an "AI Use Disclosure" statement that names the tool and version, how it assisted, and how the authors directed and verified its output. AI used to carry out the research itself is described in the methods like any other tool. Light language editing needs no disclosure, and an AI program cannot be an author.</li>
+          <li><strong>arXiv</strong> <a href="https://info.arxiv.org/help/moderation/index.html" target="_blank" rel="noopener noreferrer">asks authors</a> to report significant use of generative AI tools, and reminds every author that signing a paper means taking full responsibility for all of its contents, however they were produced.</li>
+        </ul>
+        <p>For joint work:</p>
+        <ul>
+          <li>I tell my coauthors whenever AI touched a derivation, a code, or an analysis, so that we know what needs an independent check. I ask students who work with me to tell me the same.</li>
+          <li>I ask before using AI to generate text for a joint paper. Asking it for feedback on my own draft does not need clearance.</li>
+          <li>I do not put a coauthor's unpublished text, code, or data into an AI tool without their permission.</li>
+        </ul>
+
+        <h2 id="confidential">Peer review and confidential material</h2>
+        <p>
+          I referee for several journals, and manuscripts under review are confidential. I do not upload them, or my reports on them, to unrestricted AI tools, and the judgment in a report is mine. APS allows reviewers limited AI help with disclosure to the editor and prohibits sharing review materials with unrestricted tools. Other publishers set their own rules. Check each journal, and when in doubt, do not.
+        </p>
+        <p>More generally, some material is not yours to share with an AI tool:</p>
+        <ul>
+          <li>Manuscripts and proposals you are reviewing, and your reports on them.</li>
+          <li>Coauthors' unpublished drafts, code, and data, without their permission.</li>
+          <li>Unpublished experimental data from collaborating laboratories.</li>
+          <li>Letters of recommendation, evaluations, and applications.</li>
+        </ul>
+        <p>
+          If the university provides an AI tool with data protections, use it for anything sensitive. Those protections do not override journal rules.
+        </p>
+
+        <h2 id="workflow">A workflow, start to finish</h2>
+        <p>
+          Over the life of a paper the pattern is the same at every stage: you do the thinking and make the choices; AI reads, questions, checks, and handles the mechanical parts; you verify what comes back. The prompts are examples, not scripts.
+        </p>
+
+        <div class="space-y-4">
+          <div class="stage p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <h3 style="margin-top: 0;">1. Question and literature</h3>
+            <dl>
+              <dt>You</dt>
+              <dd>Find the question. You have to know the field well enough to see what is not understood.</dd>
+              <dt>AI can</dt>
+              <dd>Suggest leads. <span class="prompt">"What is known about stochastic resetting of chiral active particles? List the main results and the papers."</span> <span class="prompt">"Has this problem been studied in the polymer or glass literature under another name?"</span></dd>
+              <dt>Check</dt>
+              <dd>Confirm that each reference exists and says what the AI claims. Read it before you rely on it.</dd>
+            </dl>
+          </div>
+
+          <div class="stage p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <h3 style="margin-top: 0;">2. Model</h3>
+            <dl>
+              <dt>You</dt>
+              <dd>Write a paragraph listing the ingredients the model must have and why each is needed. Anything you cannot justify comes out.</dd>
+              <dt>AI can</dt>
+              <dd>Point to existing models and probe yours. <span class="prompt">"Which published models combine self-alignment with elastic interactions?"</span> <span class="prompt">"Which of these ingredients is responsible for the re-entrant transition?"</span></dd>
+              <dt>Do not ask</dt>
+              <dd><span class="prompt">"Give me a model in which activity produces X."</span></dd>
+            </dl>
+          </div>
+
+          <div class="stage p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <h3 style="margin-top: 0;">3. Calculation</h3>
+            <dl>
+              <dt>You</dt>
+              <dd>Derive the result by hand.</dd>
+              <dt>AI can</dt>
+              <dd>Check and teach. <span class="prompt">"Here is my derivation of the fourth moment. Check each step and tell me where an error is, without fixing it."</span> <span class="prompt">"Which limits should this expression reduce to, and does it?"</span> <span class="prompt">"Walk me through the Laplace-transform method on a one-dimensional run-and-tumble particle."</span></dd>
+              <dt>Check</dt>
+              <dd>Limits, dimensions, symmetries, and an independent simulation.</dd>
+            </dl>
+          </div>
+
+          <div class="stage p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <h3 style="margin-top: 0;">4. Simulation</h3>
+            <dl>
+              <dt>You</dt>
+              <dd>Fix the equations of motion, the integrator, the parameters, and the protocol.</dd>
+              <dt>AI can</dt>
+              <dd>Write code, tests, and job scripts to your specification. <span class="prompt">"Write an Euler–Maruyama integrator for these equations and state the noise amplitude you used and why."</span> <span class="prompt">"Write a test that compares the simulated mean-squared displacement of a free active Brownian particle with the exact expression."</span></dd>
+              <dt>Check</dt>
+              <dd>Known cases, the passive limit, and convergence in time step and system size, before any production run.</dd>
+            </dl>
+          </div>
+
+          <div class="stage p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <h3 style="margin-top: 0;">5. Analysis and figures</h3>
+            <dl>
+              <dt>You</dt>
+              <dd>Choose the observables, the averaging, and the fits, and be able to say why.</dd>
+              <dt>AI can</dt>
+              <dd>Write the scripts and explain defaults. <span class="prompt">"Compute the mean-squared displacement from unwrapped positions and report how many trajectories and frames went into each lag time."</span> <span class="prompt">"What does this fitting routine assume about the errors?"</span></dd>
+              <dt>Check</dt>
+              <dd>Recompute one data point independently, and count the samples at every step.</dd>
+            </dl>
+          </div>
+
+          <div class="stage p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <h3 style="margin-top: 0;">6. Writing and submission</h3>
+            <dl>
+              <dt>You</dt>
+              <dd>Write the draft.</dd>
+              <dt>AI can</dt>
+              <dd>Read it as a skeptical referee and fix language. <span class="prompt">"Where would a referee object first?"</span> <span class="prompt">"What does a reader need before Eq. (7) that I have not given them?"</span> <span class="prompt">"Correct grammar and idiom only. Do not change the content. List every change."</span></dd>
+              <dt>Check</dt>
+              <dd>Every change against what you meant, then the checklist below and the journal's disclosure requirement.</dd>
+            </dl>
+          </div>
+        </div>
+
+        <h3>Habits that make the interaction useful</h3>
+        <ul>
+          <li><strong>Ask for critique, not content,</strong> and for a list of changes, not a rewrite. A list lets you decide each change. A rewrite slips choices past you.</li>
+          <li><strong>Give it context.</strong> Paste the actual text or derivation, and say who the audience is.</li>
+          <li><strong>Push back.</strong> Ask it to justify a claim or give a source. If it simply caves, its first answer was not worth much either.</li>
+          <li><strong>Watch for agreement.</strong> These tools tend to agree with whoever they are talking to, more so in long conversations. Ask for the opposing case, and start a fresh conversation for a fresh read.</li>
+        </ul>
+
+        <h3>What its critiques are worth</h3>
+        <ul>
+          <li><strong>It is good at catching inconsistencies:</strong> notation that drifts between sections, a symbol defined twice, a number in the text that does not match the figure, a claim in the abstract that the results do not deliver.</li>
+          <li><strong>It is bad at ranking problems.</strong> A dozen trivial complaints can bury the one that matters, all delivered with the same confidence. You decide which to take seriously.</li>
+          <li><strong>It often misses flaws in the structure of an argument:</strong> an assumption that does all the work, a conclusion built into the premises, a step that does not follow in a long derivation that reads smoothly.</li>
+        </ul>
+        <p>
+          When AI says something is fine, that proves nothing. When it says something is wrong, that may or may not point to a real problem. Either way the decision is yours.
+        </p>
+
+        <h2 id="checklist">Before anything goes out</h2>
+        <div class="space-y-3">
+          <label class="flex items-start gap-3 cursor-pointer">
+            <input type="checkbox" class="mt-1.5 h-4 w-4 shrink-0 rounded border-slate-300 accent-brand-600">
+            <span>I wrote the draft and did the derivations myself. AI was used for feedback, checking, tutoring, mechanical code, or language.</span>
+          </label>
+          <label class="flex items-start gap-3 cursor-pointer">
+            <input type="checkbox" class="mt-1.5 h-4 w-4 shrink-0 rounded border-slate-300 accent-brand-600">
+            <span>I can explain the mechanism behind every result at a whiteboard, without equations and without notes.</span>
+          </label>
+          <label class="flex items-start gap-3 cursor-pointer">
+            <input type="checkbox" class="mt-1.5 h-4 w-4 shrink-0 rounded border-slate-300 accent-brand-600">
+            <span>Every analytic result has been derived by me, reduces to the known limits, and agrees with an independent simulation or calculation.</span>
+          </label>
+          <label class="flex items-start gap-3 cursor-pointer">
+            <input type="checkbox" class="mt-1.5 h-4 w-4 shrink-0 rounded border-slate-300 accent-brand-600">
+            <span>Any AI-written code that affects a result has been tested on a case with a known answer, and I know the integrator, time step, noise convention, boundary conditions, and defaults it uses.</span>
+          </label>
+          <label class="flex items-start gap-3 cursor-pointer">
+            <input type="checkbox" class="mt-1.5 h-4 w-4 shrink-0 rounded border-slate-300 accent-brand-600">
+            <span>Every figure can be regenerated from raw data with a script, a parameter file, and a recorded code version.</span>
+          </label>
+          <label class="flex items-start gap-3 cursor-pointer">
+            <input type="checkbox" class="mt-1.5 h-4 w-4 shrink-0 rounded border-slate-300 accent-brand-600">
+            <span>I know what each observable computes, how the averages and error bars were obtained, and which data were excluded and why.</span>
+          </label>
+          <label class="flex items-start gap-3 cursor-pointer">
+            <input type="checkbox" class="mt-1.5 h-4 w-4 shrink-0 rounded border-slate-300 accent-brand-600">
+            <span>I have read every paper I cite, including those AI pointed me to.</span>
+          </label>
+          <label class="flex items-start gap-3 cursor-pointer">
+            <input type="checkbox" class="mt-1.5 h-4 w-4 shrink-0 rounded border-slate-300 accent-brand-600">
+            <span>Every AI language edit still says what I mean, and I proofread the abstract, introduction, and captions myself.</span>
+          </label>
+          <label class="flex items-start gap-3 cursor-pointer">
+            <input type="checkbox" class="mt-1.5 h-4 w-4 shrink-0 rounded border-slate-300 accent-brand-600">
+            <span>Nothing confidential went into an AI tool: manuscripts under review, coauthors' unpublished work, or collaborators' data.</span>
+          </label>
+          <label class="flex items-start gap-3 cursor-pointer">
+            <input type="checkbox" class="mt-1.5 h-4 w-4 shrink-0 rounded border-slate-300 accent-brand-600">
+            <span>My coauthors know where AI was used, and the disclosure the journal requires is in the manuscript.</span>
+          </label>
+        </div>
+
+        <h2 id="about-this-page">How this page was written</h2>
+        <p>
+          This standard follows the structure and central argument of Branislav Slantchev's <a href="https://slantchev.ucsd.edu/using-ai-research-writing-guidelines.html" target="_blank" rel="noopener noreferrer">Using AI in Your Research and Writing: Guidelines for My Students</a> (UC San Diego, October 2026), which I adapted from political science to theoretical and computational physics. The adaptation was drafted with an AI assistant (Claude) and reviewed by me. I am responsible for everything on this page.
+        </p>
+
+        <h3>Sources</h3>
+        <ul>
+          <li>Slantchev, Branislav L. 2026. <a href="https://slantchev.ucsd.edu/using-ai-research-writing-guidelines.html" target="_blank" rel="noopener noreferrer">Using AI in Your Research and Writing: Guidelines for My Students</a>. University of California San Diego.</li>
+          <li>American Physical Society. <a href="https://journals.aps.org/authors/appropriate-use-ai-tools" target="_blank" rel="noopener noreferrer">APS Journals: Appropriate Use of AI Tools</a> (updated June 2026).</li>
+          <li>arXiv. <a href="https://info.arxiv.org/help/moderation/index.html" target="_blank" rel="noopener noreferrer">Policy for authors' use of generative AI language tools</a>.</li>
+        </ul>
+
+        <p class="mt-10">
+          <a href="index.html">← Back to the home page</a>
+        </p>
+      </article>
+    </div>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="mt-20 border-t border-slate-200 dark:border-slate-800 py-8 bg-white dark:bg-slate-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+      <p>© 2026 Dr. Amir Shee. Built with modern web standards &amp; hosted on GitHub Pages.</p>
+      <div class="flex items-center gap-4">
+        <a href="https://orcid.org/0000-0003-1784-7737" target="_blank" rel="noopener noreferrer" class="hover:text-brand-600 transition">ORCID</a>
+        <a href="https://arxiv.org/search/?query=Amir+Shee&searchtype=all&abstracts=hide&order=-announced_date_first&size=50" target="_blank" rel="noopener noreferrer" class="hover:text-brand-600 transition">arXiv</a>
+        <a href="https://scholar.google.com/citations?user=9xbRRE4AAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="hover:text-brand-600 transition">Google Scholar</a>
+        <a href="index.html" class="hover:text-brand-600 transition">Home</a>
+        <a href="#top" class="hover:text-brand-600 transition">Back to Top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Dark mode toggle (shares the 'color-theme' setting with the home page)
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    const darkIcon = document.getElementById('theme-toggle-dark-icon');
+    const lightIcon = document.getElementById('theme-toggle-light-icon');
+
+    if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+      lightIcon.classList.remove('hidden');
+      darkIcon.classList.add('hidden');
+    } else {
+      document.documentElement.classList.remove('dark');
+      lightIcon.classList.add('hidden');
+      darkIcon.classList.remove('hidden');
+    }
+
+    themeToggleBtn.addEventListener('click', () => {
+      if (document.documentElement.classList.contains('dark')) {
+        document.documentElement.classList.remove('dark');
+        localStorage.setItem('color-theme', 'light');
+        lightIcon.classList.add('hidden');
+        darkIcon.classList.remove('hidden');
+      } else {
+        document.documentElement.classList.add('dark');
+        localStorage.setItem('color-theme', 'dark');
+        lightIcon.classList.remove('hidden');
+        darkIcon.classList.add('hidden');
+      }
+    });
+  </script>
+</body>
+</html>
