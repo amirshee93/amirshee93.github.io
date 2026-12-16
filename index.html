@@ -241,7 +241,7 @@
     <section class="border-y border-slate-200/80 dark:border-slate-800/80 py-8">
       <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
         <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800 shadow-sm">
-          <div class="text-3xl sm:text-4xl font-extrabold text-brand-600 dark:text-brand-400">18+</div>
+          <div class="text-3xl sm:text-4xl font-extrabold text-brand-600 dark:text-brand-400">19</div>
           <div class="text-xs uppercase tracking-wider font-semibold text-slate-500 dark:text-slate-400 mt-1">Peer-Reviewed Articles</div>
         </div>
         <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800 shadow-sm">
@@ -270,6 +270,35 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- News Card: JCP inertial resetting -->
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300">Dec 2026</span>
+              <span class="text-xs font-semibold text-slate-500">Publication</span>
+            </div>
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white leading-snug">
+              The Journal of Chemical Physics
+            </h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-2">
+              <em>"Controlling inertial active Brownian motion via stochastic resetting"</em>
+            </p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5">
+              Authors: Manish Patel and <strong class="text-slate-800 dark:text-slate-200">Amir Shee</strong>
+            </p>
+            <p class="text-xs font-semibold text-blue-700 dark:text-blue-400 mt-1 font-mono">
+              J. Chem. Phys. 165, 234904 (2026)
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between">
+            <span class="text-[11px] font-medium text-slate-400 dark:text-slate-500">arXiv:2602.21134</span>
+            <a href="https://doi.org/10.1063/5.0364166" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold text-blue-700 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 hover:underline">
+              <span>View DOI</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+            </a>
+          </div>
+        </div>
+
         <!-- News Card: APS Open Science -->
         <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition flex flex-col justify-between">
           <div>
@@ -444,6 +473,7 @@
           </div>
           <div class="text-xs font-semibold text-emerald-700 dark:text-emerald-300 flex items-center gap-1.5 flex-wrap pt-2 border-t border-slate-100 dark:border-slate-800/80">
             <span>Featured in:</span>
+            <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300">J. Chem. Phys. 165, 234904 (2026)</span>
             <span class="badge-pre px-2 py-0.5 rounded text-[11px]">Phys. Rev. E 113, 025424 (2026)</span>
             <span class="badge-soft px-2 py-0.5 rounded text-[11px]">Soft Matter 16, 4776 (2020)</span>
           </div>
@@ -502,7 +532,7 @@
       <div class="flex items-center gap-2 flex-wrap text-xs font-semibold">
         <button class="pub-filter active px-3.5 py-1.5 rounded-lg bg-brand-600 text-white shadow-sm transition" data-filter="all">All (21)</button>
         <button class="pub-filter px-3.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-brand-500 transition" data-filter="highlight">Highlights</button>
-        <button class="pub-filter px-3.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-brand-500 transition" data-filter="preprint">Preprints (3)</button>
+        <button class="pub-filter px-3.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-brand-500 transition" data-filter="preprint">Preprints (2)</button>
         <button class="pub-filter px-3.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-brand-500 transition" data-filter="2026">2026</button>
         <button class="pub-filter px-3.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-brand-500 transition" data-filter="2025">2025</button>
         <button class="pub-filter px-3.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-brand-500 transition" data-filter="2024">2024</button>
@@ -689,6 +719,66 @@
   doi = {10.1103/PhysRevLett.131.168301}
 }</pre>
             <button onclick="copyBibtex('bib-prl2023')" class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">Copy</button>
+          </div>
+        </article>
+
+        <!-- Paper: Controlling inertial active Brownian motion via stochastic resetting -->
+        <article class="pub-card p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:border-brand-500/60 transition" data-year="2026">
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300">J. Chem. Phys.</span>
+            <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">2026</span>
+          </div>
+          <h3 class="text-base font-bold text-slate-900 dark:text-white leading-snug">
+            Controlling inertial active Brownian motion via stochastic resetting
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1.5">
+            Manish Patel and <strong class="text-slate-900 dark:text-white">Amir Shee</strong>
+          </p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 italic">
+            The Journal of Chemical Physics 165, 234904 (2026)
+          </p>
+          <div class="mt-3 flex flex-wrap items-center gap-2">
+            <a href="https://doi.org/10.1063/5.0364166" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 hover:bg-brand-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-brand-600 dark:text-brand-400 border border-slate-200/80 dark:border-slate-700 transition">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+              DOI
+            </a>
+            <a href="https://arxiv.org/abs/2602.21134" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 hover:bg-red-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-red-600 dark:text-red-400 border border-slate-200/80 dark:border-slate-700 transition">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+              arXiv
+            </a>
+            <button onclick="toggleAbstract('abs-jcp2026-inertial')" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700 transition">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h10"></path></svg>
+              Abstract
+            </button>
+            <button onclick="toggleBibtex('bib-jcp2026-inertial')" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700 transition">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2"></path></svg>
+              BibTeX
+            </button>
+          </div>
+          <div id="abs-jcp2026-inertial" class="hidden mt-3 relative p-4 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/90 dark:border-slate-700/80 text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+            <div class="flex items-center justify-between pb-2 mb-2.5 border-b border-slate-200/80 dark:border-slate-700/60 font-semibold text-slate-900 dark:text-white text-xs">
+              <span class="flex items-center gap-1.5 text-brand-600 dark:text-brand-400 font-bold">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                Abstract
+              </span>
+              <button onclick="copyAbstract('abs-jcp2026-inertial')" class="px-2 py-0.5 rounded text-[11px] font-semibold bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition">Copy</button>
+            </div>
+            <p class="abstract-text text-justify">
+              Inertia is intrinsic to many living and synthetic active systems, from animals and robotic agents to colloidal swimmers, and it strongly shapes transport. Many such systems employ intermittent restart protocols to regulate exploration. Stochastic resetting provides a theoretical framework for these strategies and a route to control nonequilibrium steady states, yet the role of inertia in reset-controlled active dynamics remains poorly understood. Here, we study an inertial active Brownian particle in two dimensions under complete and partial stochastic resetting. We derive exact stationary second- and fourth-order scalar moments for the different protocols wherever their stationary limits exist and obtain the full transient evolution of the mean-squared velocity and displacement under complete resetting. Under complete resetting, inertia strongly enhances localization: at large reset rates, the steady-state mean-squared displacement decays as r<sup>&minus;3</sup>, rather than following the overdamped scaling r<sup>&minus;1</sup>. Kurtosis-based phase diagrams reveal strongly non-Gaussian position and velocity statistics, including activity-induced re-entrant behavior as a function of reset rate and inertia. The transient solutions show that resetting shifts the velocity-relaxation rates, whereas the terminal relaxation of the displacement is governed solely by the mean resetting time 1/r, with inertia controlling the faster transient modes. Comparing complete resetting with the partial protocols, we find that resetting the velocity together with the position substantially enhances localization. Resetting the orientation to a fixed or a random direction drives the mean-squared velocity toward opposite limits. These results establish inertia, reset frequency, and the choice of reset variables as coupled control parameters for localization, relaxation, and non-Gaussian fluctuations in active systems.
+            </p>
+          </div>
+          <div id="bib-jcp2026-inertial" class="hidden mt-3 relative">
+            <pre class="p-3.5 rounded-xl bg-slate-900 text-slate-200 text-[11px] font-mono overflow-x-auto leading-relaxed border border-slate-800">@article{patel2026controlling,
+  title = {Controlling inertial active Brownian motion via stochastic resetting},
+  author = {Patel, Manish and Shee, Amir},
+  journal = {The Journal of Chemical Physics},
+  volume = {165},
+  number = {23},
+  pages = {234904},
+  year = {2026},
+  doi = {10.1063/5.0364166}
+}</pre>
+            <button onclick="copyBibtex('bib-jcp2026-inertial')" class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">Copy</button>
           </div>
         </article>
 
@@ -1210,59 +1300,6 @@
   url = {https://arxiv.org/abs/2604.15105}
 }</pre>
             <button onclick="copyBibtex('bib-preprint-passivity')" class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">Copy</button>
-          </div>
-        </article>
-
-        <!-- Paper: Controlling inertial active Brownian motion via stochastic resetting -->
-        <article class="pub-card p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:border-brand-500/60 transition" data-year="2026" data-category="preprint">
-          <div class="flex flex-wrap items-center gap-2 mb-2">
-            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">Preprint Under Review</span>
-            <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">2026</span>
-          </div>
-          <h3 class="text-base font-bold text-slate-900 dark:text-white leading-snug">
-            Controlling inertial active Brownian motion via stochastic resetting
-          </h3>
-          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1.5">
-            Manish Patel and <strong class="text-slate-900 dark:text-white">Amir Shee</strong>
-          </p>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 italic">
-            arXiv:2602.21134 (2026)
-          </p>
-          <div class="mt-3 flex flex-wrap items-center gap-2">
-            <a href="https://arxiv.org/abs/2602.21134" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 hover:bg-red-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-red-600 dark:text-red-400 border border-slate-200/80 dark:border-slate-700 transition">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
-              arXiv
-            </a>
-            <button onclick="toggleAbstract('abs-preprint-inertial')" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700 transition">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h10"></path></svg>
-              Abstract
-            </button>
-            <button onclick="toggleBibtex('bib-preprint-inertial')" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700 transition">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2"></path></svg>
-              BibTeX
-            </button>
-          </div>
-          <div id="abs-preprint-inertial" class="hidden mt-3 relative p-4 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/90 dark:border-slate-700/80 text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-            <div class="flex items-center justify-between pb-2 mb-2.5 border-b border-slate-200/80 dark:border-slate-700/60 font-semibold text-slate-900 dark:text-white text-xs">
-              <span class="flex items-center gap-1.5 text-brand-600 dark:text-brand-400 font-bold">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
-                Abstract
-              </span>
-              <button onclick="copyAbstract('abs-preprint-inertial')" class="px-2 py-0.5 rounded text-[11px] font-semibold bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition">Copy</button>
-            </div>
-            <p class="abstract-text text-justify">
-              Inertia is intrinsic to many living and synthetic active systems, from animals and robotic agents to colloidal swimmers, and it strongly shapes transport. Many such systems employ intermittent restart protocols to regulate exploration. Stochastic resetting provides a theoretical framework for these strategies and a route to control nonequilibrium steady states, yet the role of inertia in reset-controlled active dynamics remains poorly understood. Here we study an inertial active Brownian particle subject to complete stochastic resetting of position, velocity, and orientation in two dimensions. Using a moment-generating framework together with the Final-Value Theorem, we derive closed-form steady-state moments up to fourth order as functions of inertia, activity, and reset rate. We show that inertia fundamentally modifies reset-controlled transport: at large reset rates the steady-state mean-squared displacement is suppressed much more strongly than in the overdamped limit, yielding enhanced localization near the reset point. At the same time, position excess-kurtosis phase diagrams reveal strongly non-Gaussian steady states characterized by a sharp central peak coexisting with heavy tails in the position distribution, indicating rare long excursions enabled by inertial persistence. The tail weight varies non-monotonically with reset rate, reflecting a competition between inertial momentum relaxation and resetting that selects an optimal regime maximizing rare excursions. Our results provide experimentally testable signatures of inertial effects in reset-controlled active systems.
-            </p>
-          </div>
-          <div id="bib-preprint-inertial" class="hidden mt-3 relative">
-            <pre class="p-3.5 rounded-xl bg-slate-900 text-slate-200 text-[11px] font-mono overflow-x-auto leading-relaxed border border-slate-800">@article{patel2026controlling,
-  title = {Controlling inertial active Brownian motion via stochastic resetting},
-  author = {Patel, Manish and Shee, Amir},
-  journal = {arXiv:2602.21134},
-  year = {2026},
-  url = {https://arxiv.org/abs/2602.21134}
-}</pre>
-            <button onclick="copyBibtex('bib-preprint-inertial')" class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">Copy</button>
           </div>
         </article>
 
