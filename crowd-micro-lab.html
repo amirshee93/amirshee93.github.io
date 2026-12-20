@@ -75,8 +75,8 @@
           <svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
           <svg id="theme-toggle-dark-icon" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
         </button>
-        <a href="projects.html" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-brand-600 hover:bg-brand-700 text-white shadow-sm transition-all">
-          All projects
+        <a href="lab/crowd-micro-lab/" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-brand-600 hover:bg-brand-700 text-white shadow-sm transition-all">
+          Launch lab
         </a>
       </div>
     </div>
@@ -100,6 +100,15 @@
       <p class="text-base sm:text-lg text-slate-700 dark:text-slate-300 leading-relaxed">
         An interactive social-force laboratory for the micro physics of human crowds. Each disk is a self-propelled agent that relaxes toward a desired velocity while soft-repelling neighbors and walls.
       </p>
+      <div class="flex flex-wrap items-center gap-3 pt-1">
+        <a href="lab/crowd-micro-lab/" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-brand-600 hover:bg-brand-700 text-white shadow-sm transition hover:-translate-y-0.5">
+          Launch live lab
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </a>
+        <a href="https://amirshee93.github.io/lab/crowd-micro-lab/" class="text-xs sm:text-sm font-mono text-slate-500 dark:text-slate-400 hover:text-brand-600 dark:hover:text-brand-400 break-all">
+          amirshee93.github.io/lab/crowd-micro-lab/
+        </a>
+      </div>
     </div>
 
     <figure class="mb-10 overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-900 shadow-sm">
@@ -139,15 +148,16 @@
         </section>
 
         <section class="space-y-3">
-          <h2 class="text-xl font-bold text-slate-900 dark:text-white">Run locally</h2>
+          <h2 class="text-xl font-bold text-slate-900 dark:text-white">Try it</h2>
           <p>
-            The interactive app is a Next.js + TypeScript lab (Canvas renderer, fixed-timestep integrator). From the project folder:
+            The live lab runs in the browser — no install. Open the simulation, switch scenarios, and tune
+            <span class="font-mono text-sm">τ</span>, desired speed,
+            <span class="font-mono text-sm">A</span>, and
+            <span class="font-mono text-sm">B</span>.
           </p>
-          <pre class="p-4 rounded-xl bg-slate-900 text-slate-100 text-sm font-mono overflow-x-auto"><code>npm install
-npm run dev</code></pre>
-          <p class="text-sm text-slate-600 dark:text-slate-400">
-            Default local URL: <span class="font-mono">http://127.0.0.1:3457</span>
-          </p>
+          <a href="lab/crowd-micro-lab/" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold bg-brand-600 hover:bg-brand-700 text-white shadow-sm transition">
+            Open Crowd Micro Lab →
+          </a>
         </section>
       </article>
 
@@ -170,7 +180,13 @@ npm run dev</code></pre>
               </div>
               <div>
                 <dt class="text-slate-500 dark:text-slate-400">Status</dt>
-                <dd class="font-medium text-slate-900 dark:text-white">Interactive prototype</dd>
+                <dd class="font-medium text-slate-900 dark:text-white">Live on GitHub Pages</dd>
+              </div>
+              <div>
+                <dt class="text-slate-500 dark:text-slate-400">Live link</dt>
+                <dd>
+                  <a href="lab/crowd-micro-lab/" class="font-semibold text-brand-600 dark:text-brand-400 hover:underline">Launch simulation →</a>
+                </dd>
               </div>
             </dl>
           </div>

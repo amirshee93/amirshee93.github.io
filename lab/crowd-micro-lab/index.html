@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crowd Micro Lab — Live Simulation | Dr. Amir Shee</title>
+  <meta name="description" content="Live Helbing-style social-force simulation of pedestrian crowds: doorway bottlenecks and bidirectional corridors." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#f0f7ff', 100: '#e0effe', 200: '#bae0fd', 300: '#7cc7fb',
+              400: '#36aaf5', 500: '#0c8ee9', 600: '#0270c7', 700: '#0359a1',
+              800: '#074b85', 900: '#0c3f6e',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    #sim {
+      display: block;
+      width: 100%;
+      height: min(58vh, 520px);
+      background: #0c161c;
+      border-radius: 0 0 1rem 1rem;
+    }
+    input[type="range"] { accent-color: #0270c7; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 antialiased font-sans">
+  <header class="sticky top-0 z-50 backdrop-blur-md bg-white/85 dark:bg-slate-900/85 border-b border-slate-200/80 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-3">
+      <a href="../../crowd-micro-lab.html" class="text-sm font-semibold text-brand-600 dark:text-brand-400 hover:underline">← Project page</a>
+      <div class="text-center min-w-0">
+        <div class="font-bold text-slate-900 dark:text-white text-sm sm:text-base truncate">Crowd Micro Lab</div>
+        <div class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">Live social-force simulation</div>
+      </div>
+      <a href="../../projects.html" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-brand-600">Projects</a>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
+      <section class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm overflow-hidden">
+        <div class="px-4 sm:px-5 py-4 border-b border-slate-200 dark:border-slate-800 space-y-3">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <h1 id="scenarioTitle" class="text-lg font-bold text-slate-900 dark:text-white">Doorway bottleneck</h1>
+              <p id="scenarioBlurb" class="text-sm text-slate-600 dark:text-slate-400 mt-1 max-w-xl">
+                Agents drive toward the exit through a narrow opening. Intermittent outflow and arching appear from contact + friction.
+              </p>
+            </div>
+            <div class="flex gap-2">
+              <button id="btnPlay" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-brand-600 hover:bg-brand-700 text-white">Pause</button>
+              <button id="btnReset" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800">Reset</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <div class="rounded-lg bg-slate-50 dark:bg-slate-950/60 px-3 py-2 border border-slate-200/80 dark:border-slate-800">
+              <div class="text-[10px] uppercase tracking-wide text-slate-500">t (s)</div>
+              <div id="statT" class="font-mono text-sm">0.0</div>
+            </div>
+            <div class="rounded-lg bg-slate-50 dark:bg-slate-950/60 px-3 py-2 border border-slate-200/80 dark:border-slate-800">
+              <div class="text-[10px] uppercase tracking-wide text-slate-500">⟨|v|⟩ (m/s)</div>
+              <div id="statV" class="font-mono text-sm">0.00</div>
+            </div>
+            <div class="rounded-lg bg-slate-50 dark:bg-slate-950/60 px-3 py-2 border border-slate-200/80 dark:border-slate-800">
+              <div class="text-[10px] uppercase tracking-wide text-slate-500">ρ local (1/m²)</div>
+              <div id="statRho" class="font-mono text-sm">0.00</div>
+            </div>
+            <div class="rounded-lg bg-slate-50 dark:bg-slate-950/60 px-3 py-2 border border-slate-200/80 dark:border-slate-800">
+              <div id="statFlowLabel" class="text-[10px] uppercase tracking-wide text-slate-500">door flow (1/s)</div>
+              <div id="statFlow" class="font-mono text-sm">0.00</div>
+            </div>
+          </div>
+        </div>
+        <canvas id="sim" aria-label="Pedestrian social-force simulation"></canvas>
+      </section>
+
+      <aside class="space-y-4">
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm p-4 space-y-4">
+          <h2 class="text-sm font-bold text-slate-900 dark:text-white">Scenario</h2>
+          <label class="block space-y-1.5">
+            <span class="text-xs font-medium text-slate-600 dark:text-slate-400">Geometry</span>
+            <select id="scenario" class="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm">
+              <option value="doorway">Doorway bottleneck</option>
+              <option value="corridor">Bidirectional corridor</option>
+            </select>
+          </label>
+          <label class="block space-y-1.5">
+            <div class="flex justify-between text-xs"><span class="font-medium text-slate-600 dark:text-slate-400">Agents</span><span id="countVal" class="font-mono text-slate-500">40</span></div>
+            <input id="count" type="range" min="10" max="80" step="1" value="40" class="w-full" />
+          </label>
+          <label class="flex items-center justify-between gap-3 text-sm">
+            <span class="font-medium text-slate-700 dark:text-slate-300">Motion trails</span>
+            <input id="trails" type="checkbox" checked class="h-4 w-4" />
+          </label>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm p-4 space-y-4">
+          <div>
+            <h2 class="text-sm font-bold text-slate-900 dark:text-white">Social-force params</h2>
+            <p class="text-xs text-slate-500 mt-1">Effective Helbing-style coefficients.</p>
+          </div>
+          <label class="block space-y-1.5">
+            <div class="flex justify-between text-xs"><span>τ relaxation (s)</span><span id="tauVal" class="font-mono text-slate-500">0.50</span></div>
+            <input id="tau" type="range" min="0.2" max="1.2" step="0.05" value="0.5" class="w-full" />
+          </label>
+          <label class="block space-y-1.5">
+            <div class="flex justify-between text-xs"><span>Desired speed (m/s)</span><span id="speedVal" class="font-mono text-slate-500">1.20</span></div>
+            <input id="speed" type="range" min="0.6" max="2" step="0.05" value="1.2" class="w-full" />
+          </label>
+          <label class="block space-y-1.5">
+            <div class="flex justify-between text-xs"><span>A repulsion (N)</span><span id="aVal" class="font-mono text-slate-500">2000</span></div>
+            <input id="A" type="range" min="500" max="4000" step="50" value="2000" class="w-full" />
+          </label>
+          <label class="block space-y-1.5">
+            <div class="flex justify-between text-xs"><span>B range (m)</span><span id="bVal" class="font-mono text-slate-500">0.08</span></div>
+            <input id="B" type="range" min="0.04" max="0.2" step="0.01" value="0.08" class="w-full" />
+          </label>
+          <p class="text-xs text-slate-500 leading-relaxed">Dashed circle = local density sample. Cyan/amber = opposing groups in the corridor.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+(() => {
+  const MASS = 80;
+  const DT = 1 / 60;
+  const FLOW_WINDOW = 5;
+  const DEFAULTS = { tau: 0.5, A: 2000, B: 0.08, Aw: 5000, Bw: 0.08, kappa: 2400, desiredSpeed: 1.2, agentRadius: 0.25 };
+
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const len = (x, y) => Math.hypot(x, y);
+  const normalize = (x, y) => {
+    const L = Math.hypot(x, y);
+    if (L < 1e-9) return { x: 0, y: 0 };
+    return { x: x / L, y: y / L };
+  };
+  const closestPointOnSegment = (px, py, x1, y1, x2, y2) => {
+    const dx = x2 - x1, dy = y2 - y1;
+    const len2 = dx * dx + dy * dy;
+    if (len2 < 1e-12) return { x: x1, y: y1 };
+    let t = ((px - x1) * dx + (py - y1) * dy) / len2;
+    t = clamp(t, 0, 1);
+    return { x: x1 + t * dx, y: y1 + t * dy };
+  };
+  const mulberry32 = (seed) => {
+    let a = seed >>> 0;
+    return () => {
+      a = (a + 0x6d2b79f5) >>> 0;
+      let t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  };
+
+  function buildWorld(scenario) {
+    if (scenario === "corridor") {
+      const width = 16, height = 6;
+      return {
+        width, height,
+        walls: [
+          { x1: 0, y1: 0, x2: width, y2: 0 },
+          { x1: 0, y1: height, x2: width, y2: height },
+        ],
+      };
+    }
+    const width = 14, height = 10, doorX = 8, doorHalf = 0.55, mid = height / 2;
+    return {
+      width, height, doorX,
+      doorY0: mid - doorHalf, doorY1: mid + doorHalf,
+      walls: [
+        { x1: 0, y1: 0, x2: width, y2: 0 },
+        { x1: 0, y1: height, x2: width, y2: height },
+        { x1: 0, y1: 0, x2: 0, y2: height },
+        { x1: width, y1: 0, x2: width, y2: height },
+        { x1: doorX, y1: 0, x2: doorX, y2: mid - doorHalf },
+        { x1: doorX, y1: mid + doorHalf, x2: doorX, y2: height },
+      ],
+    };
+  }
+
+  function overlaps(agents, x, y, r) {
+    for (const a of agents) {
+      if (a.exited) continue;
+      const dx = a.x - x, dy = a.y - y;
+      if (dx * dx + dy * dy < (a.radius + r + 0.05) ** 2) return true;
+    }
+    return false;
+  }
+
+  function spawnAgents(scenario, world, count, params, seed) {
+    const rand = mulberry32(seed);
+    const agents = [];
+    const r = params.agentRadius;
+    if (scenario === "corridor") {
+      const half = Math.floor(count / 2);
+      for (let i = 0; i < count; i++) {
+        const group = i < half ? 0 : 1;
+        const direction = group === 0 ? 1 : -1;
+        let x, y, tries = 0;
+        do {
+          x = group === 0
+            ? 0.6 + rand() * (world.width * 0.35)
+            : world.width * 0.65 + rand() * (world.width * 0.35 - 0.6);
+          y = r + 0.15 + rand() * (world.height - 2 * r - 0.3);
+          tries++;
+        } while (tries < 40 && overlaps(agents, x, y, r));
+        agents.push({
+          id: i, x, y,
+          vx: direction * params.desiredSpeed * 0.2, vy: 0,
+          radius: r * (0.92 + rand() * 0.16),
+          desiredSpeed: params.desiredSpeed * (0.85 + rand() * 0.3),
+          direction, group, exited: false,
+        });
+      }
+      return agents;
+    }
+    for (let i = 0; i < count; i++) {
+      let x, y, tries = 0;
+      do {
+        x = 0.5 + rand() * ((world.doorX ?? 8) - 1.2);
+        y = r + 0.2 + rand() * (world.height - 2 * r - 0.4);
+        tries++;
+      } while (tries < 50 && overlaps(agents, x, y, r));
+      agents.push({
+        id: i, x, y,
+        vx: params.desiredSpeed * 0.15, vy: (rand() - 0.5) * 0.1,
+        radius: r * (0.92 + rand() * 0.16),
+        desiredSpeed: params.desiredSpeed * (0.85 + rand() * 0.3),
+        direction: 1, group: 0, exited: false,
+      });
+    }
+    return agents;
+  }
+
+  function desiredVelocity(agent, scenario, world) {
+    if (scenario === "corridor") return { dx: agent.direction * agent.desiredSpeed, dy: 0 };
+    const doorX = world.doorX ?? world.width * 0.6;
+    const doorY0 = world.doorY0 ?? world.height * 0.45;
+    const doorY1 = world.doorY1 ?? world.height * 0.55;
+    const doorMidY = 0.5 * (doorY0 + doorY1);
+    if (agent.x < doorX - 0.05) {
+      const targetX = doorX + 0.15;
+      const targetY = clamp(agent.y, doorY0 + 0.05, doorY1 - 0.05);
+      const aimY = 0.65 * targetY + 0.35 * doorMidY;
+      const n = normalize(targetX - agent.x, aimY - agent.y);
+      return { dx: n.x * agent.desiredSpeed, dy: n.y * agent.desiredSpeed };
+    }
+    return { dx: agent.desiredSpeed, dy: 0 };
+  }
+
+  function wallForce(agent, world, params) {
+    let fx = 0, fy = 0;
+    for (const w of world.walls) {
+      const p = closestPointOnSegment(agent.x, agent.y, w.x1, w.y1, w.x2, w.y2);
+      let nx = agent.x - p.x, ny = agent.y - p.y;
+      let dist = len(nx, ny);
+      if (dist < 1e-8) {
+        nx = -(w.y2 - w.y1); ny = w.x2 - w.x1; dist = len(nx, ny) || 1;
+      }
+      nx /= dist; ny /= dist;
+      const overlap = agent.radius - dist;
+      const soft = params.Aw * Math.exp((agent.radius - dist) / params.Bw);
+      fx += soft * nx; fy += soft * ny;
+      if (overlap > 0) {
+        fx += params.kappa * overlap * nx;
+        fy += params.kappa * overlap * ny;
+        const tx = -ny, ty = nx;
+        const vRelT = agent.vx * tx + agent.vy * ty;
+        fx -= params.kappa * overlap * vRelT * tx;
+        fy -= params.kappa * overlap * vRelT * ty;
+      }
+    }
+    return { fx, fy };
+  }
+
+  function pairForce(a, b, params) {
+    let dx = a.x - b.x, dy = a.y - b.y;
+    let dist = len(dx, dy);
+    const rsum = a.radius + b.radius;
+    if (dist < 1e-8) { dx = 1e-3; dy = 0; dist = 1e-3; }
+    const nx = dx / dist, ny = dy / dist;
+    const speed = len(a.vx, a.vy);
+    let front = 1;
+    if (speed > 0.05) {
+      const ex = a.vx / speed, ey = a.vy / speed;
+      const cos = ex * -nx + ey * -ny;
+      front = 0.35 + 0.65 * Math.max(0, cos);
+    }
+    const soft = params.A * Math.exp((rsum - dist) / params.B) * front;
+    let fx = soft * nx, fy = soft * ny;
+    const overlap = rsum - dist;
+    if (overlap > 0) {
+      fx += params.kappa * overlap * nx;
+      fy += params.kappa * overlap * ny;
+      const tx = -ny, ty = nx;
+      const vRelT = (a.vx - b.vx) * tx + (a.vy - b.vy) * ty;
+      fx -= params.kappa * overlap * vRelT * tx;
+      fy -= params.kappa * overlap * vRelT * ty;
+    }
+    return { fx, fy };
+  }
+
+  function stepSimulation(agents, world, scenario, params, dt) {
+    const next = agents.map((a) => ({ ...a }));
+    let doorCrossings = 0;
+    const doorX = world.doorX;
+    for (let i = 0; i < next.length; i++) {
+      const a = next[i];
+      if (a.exited) continue;
+      const desire = desiredVelocity(a, scenario, world);
+      let fx = (MASS / params.tau) * (desire.dx - a.vx);
+      let fy = (MASS / params.tau) * (desire.dy - a.vy);
+      const wall = wallForce(a, world, params);
+      fx += wall.fx; fy += wall.fy;
+      for (let j = 0; j < next.length; j++) {
+        if (i === j) continue;
+        const b = next[j];
+        if (b.exited) continue;
+        const dx = a.x - b.x, dy = a.y - b.y;
+        if (dx * dx + dy * dy > 4) continue;
+        const f = pairForce(a, b, params);
+        fx += f.fx; fy += f.fy;
+      }
+      const aMag = len(fx, fy) / MASS;
+      let ax = fx / MASS, ay = fy / MASS;
+      if (aMag > 8) { ax = (ax / aMag) * 8; ay = (ay / aMag) * 8; }
+      a.vx += ax * dt; a.vy += ay * dt;
+      const sp = len(a.vx, a.vy);
+      const vmax = a.desiredSpeed * 1.6;
+      if (sp > vmax) { a.vx = (a.vx / sp) * vmax; a.vy = (a.vy / sp) * vmax; }
+      const prevX = a.x;
+      a.x += a.vx * dt; a.y += a.vy * dt;
+      a.x = clamp(a.x, a.radius, world.width - a.radius);
+      a.y = clamp(a.y, a.radius, world.height - a.radius);
+      if (scenario === "doorway" && doorX !== undefined && prevX < doorX && a.x >= doorX) doorCrossings += 1;
+      if (scenario === "doorway" && a.x > world.width - 0.4) { a.exited = true; a.vx = 0; a.vy = 0; }
+      if (scenario === "corridor") {
+        if (a.x > world.width - a.radius * 0.5) a.x = a.radius;
+        if (a.x < a.radius * 0.5) a.x = world.width - a.radius;
+      }
+    }
+    return { agents: next, doorCrossings };
+  }
+
+  function computeStats(agents, world, time, crossings, windowSeconds) {
+    const active = agents.filter((a) => !a.exited);
+    let speedSum = 0;
+    for (const a of active) speedSum += len(a.vx, a.vy);
+    const cx = world.doorX ?? world.width * 0.5;
+    const cy = world.height * 0.5;
+    const sampleR = 1.2;
+    let near = 0;
+    for (const a of active) {
+      const dx = a.x - cx, dy = a.y - cy;
+      if (dx * dx + dy * dy <= sampleR * sampleR) near += 1;
+    }
+    return {
+      time,
+      meanSpeed: active.length ? speedSum / active.length : 0,
+      doorFlow: windowSeconds > 0 ? crossings / windowSeconds : 0,
+      localDensity: near / (Math.PI * sampleR * sampleR),
+      active: active.length,
+    };
+  }
+
+  const copy = {
+    doorway: {
+      title: "Doorway bottleneck",
+      blurb: "Agents drive toward the exit through a narrow opening. Intermittent outflow and arching appear from contact + friction.",
+    },
+    corridor: {
+      title: "Bidirectional corridor",
+      blurb: "Two opposing streams. Watch lanes emerge from local repulsion — nothing encodes lanes explicitly.",
+    },
+  };
+
+  const canvas = document.getElementById("sim");
+  const ctx = canvas.getContext("2d");
+  let scenario = "doorway";
+  let params = { ...DEFAULTS };
+  let count = 40;
+  let seed = 42;
+  let running = true;
+  let trails = true;
+  let world = buildWorld(scenario);
+  let agents = spawnAgents(scenario, world, count, params, seed);
+  let time = 0;
+  let crossings = [];
+  let acc = 0;
+  let last = performance.now();
+  let uiTick = 0;
+
+  function reset(nextSeed = seed) {
+    seed = nextSeed;
+    world = buildWorld(scenario);
+    agents = spawnAgents(scenario, world, count, params, seed);
+    time = 0;
+    crossings = [];
+    updateCopy();
+    draw();
+    updateStatsUI(computeStats(agents, world, 0, 0, FLOW_WINDOW));
+  }
+
+  function updateCopy() {
+    document.getElementById("scenarioTitle").textContent = copy[scenario].title;
+    document.getElementById("scenarioBlurb").textContent = copy[scenario].blurb;
+    document.getElementById("statFlowLabel").textContent =
+      scenario === "doorway" ? "door flow (1/s)" : "active";
+  }
+
+  function updateStatsUI(s) {
+    document.getElementById("statT").textContent = s.time.toFixed(1);
+    document.getElementById("statV").textContent = s.meanSpeed.toFixed(2);
+    document.getElementById("statRho").textContent = s.localDensity.toFixed(2);
+    document.getElementById("statFlow").textContent =
+      scenario === "doorway" ? s.doorFlow.toFixed(2) : String(s.active);
+  }
+
+  function draw() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rect = canvas.getBoundingClientRect();
+    const cssW = Math.max(1, Math.floor(rect.width));
+    const cssH = Math.max(1, Math.floor(rect.height));
+    const pxW = Math.floor(cssW * dpr);
+    const pxH = Math.floor(cssH * dpr);
+    if (canvas.width !== pxW || canvas.height !== pxH) {
+      canvas.width = pxW;
+      canvas.height = pxH;
+    }
+    const scale = Math.min(cssW / world.width, cssH / world.height);
+    const ox = (cssW - world.width * scale) / 2;
+    const oy = (cssH - world.height * scale) / 2;
+    const toScreen = (x, y) => ({ x: (ox + x * scale) * dpr, y: (oy + y * scale) * dpr });
+
+    if (trails) {
+      ctx.fillStyle = "rgba(12, 22, 28, 0.18)";
+      ctx.fillRect(0, 0, pxW, pxH);
+    } else {
+      ctx.fillStyle = "#0c161c";
+      ctx.fillRect(0, 0, pxW, pxH);
+    }
+
+    ctx.strokeStyle = "rgba(120, 160, 150, 0.08)";
+    ctx.lineWidth = 1 * dpr;
+    for (let x = 0; x <= world.width; x++) {
+      const a = toScreen(x, 0), b = toScreen(x, world.height);
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+    }
+    for (let y = 0; y <= world.height; y++) {
+      const a = toScreen(0, y), b = toScreen(world.width, y);
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+    }
+
+    ctx.strokeStyle = "rgba(210, 230, 220, 0.85)";
+    ctx.lineWidth = 3 * dpr;
+    ctx.lineCap = "round";
+    for (const w of world.walls) {
+      const a = toScreen(w.x1, w.y1), b = toScreen(w.x2, w.y2);
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+    }
+
+    if (scenario === "doorway" && world.doorX != null) {
+      const a = toScreen(world.doorX, world.doorY0);
+      const b = toScreen(world.doorX, world.doorY1);
+      ctx.strokeStyle = "rgba(70, 200, 160, 0.9)";
+      ctx.lineWidth = 4 * dpr;
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+    }
+
+    const cx = world.doorX ?? world.width * 0.5;
+    const cy = world.height * 0.5;
+    const c = toScreen(cx, cy);
+    ctx.strokeStyle = "rgba(120, 200, 180, 0.25)";
+    ctx.lineWidth = 1.5 * dpr;
+    ctx.setLineDash([6 * dpr, 6 * dpr]);
+    ctx.beginPath();
+    ctx.arc(c.x, c.y, 1.2 * scale * dpr, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    for (const agent of agents) {
+      if (agent.exited) continue;
+      const p = toScreen(agent.x, agent.y);
+      const rad = agent.radius * scale * dpr;
+      const isB = agent.group === 1;
+      ctx.beginPath();
+      ctx.fillStyle = isB ? "rgba(232, 140, 90, 0.2)" : "rgba(64, 180, 200, 0.2)";
+      ctx.arc(p.x, p.y, rad * 1.55, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.fillStyle = isB ? "rgba(232, 140, 90, 0.95)" : "rgba(64, 180, 200, 0.95)";
+      ctx.arc(p.x, p.y, rad, 0, Math.PI * 2);
+      ctx.fill();
+      const sp = Math.hypot(agent.vx, agent.vy);
+      if (sp > 0.05) {
+        ctx.strokeStyle = "rgba(255,255,255,0.75)";
+        ctx.lineWidth = 1.5 * dpr;
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+        ctx.lineTo(p.x + (agent.vx / sp) * rad * 1.4, p.y + (agent.vy / sp) * rad * 1.4);
+        ctx.stroke();
+      }
+    }
+  }
+
+  function loop(now) {
+    requestAnimationFrame(loop);
+    const elapsed = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    if (running) {
+      acc += elapsed;
+      let doorCross = 0;
+      while (acc >= DT) {
+        const stepped = stepSimulation(agents, world, scenario, params, DT);
+        agents = stepped.agents;
+        doorCross += stepped.doorCrossings;
+        time += DT;
+        acc -= DT;
+      }
+      if (doorCross > 0) {
+        for (let k = 0; k < doorCross; k++) crossings.push(time);
+      }
+      crossings = crossings.filter((t) => time - t <= FLOW_WINDOW);
+      uiTick += elapsed;
+      if (uiTick >= 1 / 30) {
+        uiTick = 0;
+        updateStatsUI(computeStats(agents, world, time, crossings.length, FLOW_WINDOW));
+      }
+    }
+    draw();
+  }
+
+  document.getElementById("btnPlay").addEventListener("click", () => {
+    running = !running;
+    document.getElementById("btnPlay").textContent = running ? "Pause" : "Run";
+  });
+  document.getElementById("btnReset").addEventListener("click", () => reset(seed + 1));
+  document.getElementById("scenario").addEventListener("change", (e) => {
+    scenario = e.target.value;
+    reset(seed + 1);
+  });
+  document.getElementById("count").addEventListener("input", (e) => {
+    count = Number(e.target.value);
+    document.getElementById("countVal").textContent = String(count);
+    reset(seed + 1);
+  });
+  document.getElementById("trails").addEventListener("change", (e) => {
+    trails = e.target.checked;
+  });
+  const bind = (id, key, labelId, fmt) => {
+    document.getElementById(id).addEventListener("input", (e) => {
+      params[key] = Number(e.target.value);
+      document.getElementById(labelId).textContent = fmt(params[key]);
+    });
+  };
+  bind("tau", "tau", "tauVal", (v) => v.toFixed(2));
+  bind("speed", "desiredSpeed", "speedVal", (v) => v.toFixed(2));
+  bind("A", "A", "aVal", (v) => v.toFixed(0));
+  bind("B", "B", "bVal", (v) => v.toFixed(2));
+
+  if (localStorage.getItem("color-theme") === "dark" ||
+      (!("color-theme" in localStorage) && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+    document.documentElement.classList.add("dark");
+  }
+
+  updateCopy();
+  requestAnimationFrame(loop);
+  window.addEventListener("resize", () => draw());
+})();
+  </script>
+</body>
+</html>
