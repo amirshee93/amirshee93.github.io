@@ -25,7 +25,7 @@ Live URL worldwide:
 
 - **Sleek Light & Dark Mode**: Seamless toggle switch with system preference detection and localStorage persistence.
 - **Dynamic Publication Filtering**:
-  - Filter by **All (21)**, **Highlights**, **Preprints (4)**, or by **Year (2026, 2025, 2024)**.
+  - Filter by **All (22)**, **Highlights**, **Preprints (3)**, or by **Year (2026, 2025, 2024)**.
   - Instant live keyword search bar (type "rheology", "chiral", "resetting", etc.).
   - Expandable, one-click copyable **BibTeX** citations.
   - High-impact badges for **Reviews of Modern Physics**, **Physical Review Letters**, and **PRE Editors' Suggestion**.
